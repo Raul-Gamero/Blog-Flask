@@ -1,0 +1,17 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Bienvenido al blog",
+      "author": "Admin",
+      "content": "Este es un post de ejemplo. Puedes crear nuevas publicaciones y añadir comentarios/resenas.",
+      "comments": [
+        {
+          "name": "María",
+          "rating": 5,
+          "text": "Excelente primer post!"
+        }
+      ]
+    }
+  ]
+}

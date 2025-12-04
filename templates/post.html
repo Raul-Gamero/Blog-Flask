@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - Blog{% endblock %}
+
+{% block content %}
+  <article>
+    <h2>{{ post.title }}</h2>
+    <div class="meta">por {{ post.author }}</div>
+    <div class="content">{{ post.content }}</div>
+
+    <section class="comments">
+      <h3>Comentarios / Reseñas</h3>
+      {% if post.comments %}
+        {% for c in post.comments %}
+          <div class="comment">
+            <div><strong>{{ c.name }}</strong> {% if c.rating %}<span class="rating">{{ c.rating }}/5</span>{% endif %}</div>
+            <div>{{ c.text }}</div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No hay comentarios todavía.</p>
+      {% endif %}
+    </section>
+
+    <section class="add-comment">
+      <h3>Añadir comentario / reseña</h3>
+      <form action="{{ url_for('add_comment', post_id=post.id) }}" method="post">
+        <label for="name">Nombre</label>
+        <input type="text" name="name" id="name" placeholder="Tu nombre">
+
+        <label for="rating">Puntuación</label>
+        <select name="rating" id="rating">
+          <option value="">(sin puntuación)</option>
+          <option value="5">5 - Excelente</option>
+          <option value="4">4 - Muy bien</option>
+          <option value="3">3 - Bien</option>
+          <option value="2">2 - Regular</option>
+          <option value="1">1 - Malo</option>
+        </select>
+
+        <label for="text">Comentario</label>
+        <textarea name="text" id="text" rows="4"></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </article>
+{% endblock %}
